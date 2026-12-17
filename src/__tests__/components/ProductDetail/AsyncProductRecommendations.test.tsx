@@ -1,9 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import AsyncProductRecommendations from '@/components/ProductDetail/AsyncProductRecommendations'
 import { Product } from '@/types/product'
 
 // Mock fetch
-const mockFetch = jest.fn()
+const mockFetch = vi.fn()
 global.fetch = mockFetch
 
 const mockProducts: Product[] = [
@@ -127,4 +128,4 @@ describe('AsyncProductRecommendations', () => {
       expect(mockFetch).toHaveBeenCalledWith('/api/products/test-id/recommendations?limit=4')
     })
   })
-}) 
+})

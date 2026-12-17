@@ -139,7 +139,7 @@ export default function Header() {
                           <Link 
                             href={`/products/${item.id}`}
                             onClick={() => setIsCartOpen(false)}
-                            className="flex-shrink-0"
+                            className="shrink-0"
                           >
                             <Image
                               src={getVariantImage(item)}
@@ -159,7 +159,7 @@ export default function Header() {
                             </Link>
                             <div className="mt-1 space-y-1">
                               <div className="flex items-center space-x-2">
-                                <div className="flex items-center border border-gray-300 rounded">
+                                <div className="flex items-center border border-gray-300 rounded-sm">
                                   <button
                                     onClick={() => handleQuantityChange(item, item.quantity - 1)}
                                     className="px-2 py-1 border-r border-gray-300 hover:bg-gray-50"
@@ -175,7 +175,7 @@ export default function Header() {
                                         handleQuantityChange(item, value)
                                       }
                                     }}
-                                    className="w-12 px-2 py-1 text-center focus:outline-none"
+                                    className="w-12 px-2 py-1 text-center focus:outline-hidden"
                                     min="1"
                                   />
                                   <button

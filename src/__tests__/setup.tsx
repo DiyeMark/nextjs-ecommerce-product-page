@@ -1,9 +1,15 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
+import { cleanup } from '@testing-library/react'
 import React from 'react'
+import { afterEach, vi } from 'vitest'
 import type { ImageProps } from 'next/image'
 
+afterEach(() => {
+  cleanup()
+})
+
 // Mock next/image
-jest.mock('next/image', () => ({
+vi.mock('next/image', () => ({
   __esModule: true,
   default: (props: ImageProps) => {
     // Convert boolean props to strings
@@ -12,7 +18,6 @@ jest.mock('next/image', () => ({
       fill: props.fill?.toString(),
       priority: props.priority?.toString(),
     }
-    // eslint-disable-next-line @next/next/no-img-element
     return React.createElement('img', {
       ...modifiedProps,
       alt: modifiedProps.alt || '',
@@ -21,17 +26,17 @@ jest.mock('next/image', () => ({
 }))
 
 // Mock next/navigation
-jest.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({
   useRouter() {
     return {
-      push: jest.fn(),
-      replace: jest.fn(),
-      prefetch: jest.fn(),
+      push: vi.fn(),
+      replace: vi.fn(),
+      prefetch: vi.fn(),
     }
   },
   useSearchParams() {
     return {
-      get: jest.fn(),
+      get: vi.fn(),
     }
   },
-})) 
+}))

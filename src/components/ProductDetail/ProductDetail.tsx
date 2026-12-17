@@ -346,7 +346,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                         {/* Quantity Selector */}
                         <div className="space-y-2">
                             <span className="text-sm font-medium">Quantity</span>
-                            <div className="flex items-center w-32">
+                            <div className="mt-2 flex items-center w-32">
                                 <label htmlFor="quantity" className="sr-only">
                                     Quantity
                                 </label>
@@ -369,7 +369,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                         name="quantity"
                                         value={quantity}
                                         onChange={handleQuantityChange}
-                                        className="w-16 px-3 py-2 text-center focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-1"
+                                        className="w-16 px-3 py-2 text-center focus:outline-hidden focus:ring-2 focus:ring-black focus:ring-offset-1"
                                         placeholder="1"
                                     />
                                     <button

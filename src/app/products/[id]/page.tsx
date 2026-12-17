@@ -4,14 +4,14 @@ import AsyncProductDetail from '@/components/ProductDetail/AsyncProductDetail';
 import { headers } from 'next/headers';
 
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 async function getProduct(id: string) {
   try {
-    const headersList = headers();
+    const headersList = await headers();
     const host = headersList.get('host') || 'localhost:3000';
     const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
     
@@ -33,7 +33,8 @@ async function getProduct(id: string) {
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const product = await getProduct(params.id);
+  const { id } = await params;
+  const product = await getProduct(id);
   
   if (!product) {
     return {
@@ -57,11 +58,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return metadata;
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
+export default async function ProductPage({ params }: ProductPageProps) {
+  const { id } = await params;
+
   return (
     <main>
-      <AsyncProductDetail productId={params.id} />
-      <AsyncProductRecommendations productId={params.id} />
+      <AsyncProductDetail productId={id} />
+      <AsyncProductRecommendations productId={id} />
     </main>
   );
-} 
+}
