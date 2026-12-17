@@ -14,32 +14,32 @@ export default function ProductTabsSkeleton() {
       <div className="py-6 space-y-6">
         {/* Description Section */}
         <div className="space-y-4">
-          <div className="h-6 w-48 bg-gray-200 rounded" />
+          <div className="h-6 w-48 bg-gray-200 rounded-sm" />
           <div className="space-y-2">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-4 w-full bg-gray-200 rounded" />
+              <div key={i} className="h-4 w-full bg-gray-200 rounded-sm" />
             ))}
           </div>
         </div>
 
         {/* Specifications Section */}
         <div className="space-y-4">
-          <div className="h-6 w-48 bg-gray-200 rounded" />
+          <div className="h-6 w-48 bg-gray-200 rounded-sm" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-6 rounded-lg">
             {/* Left Column */}
             <div className="space-y-4">
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="flex items-center space-x-4">
-                  <div className="h-4 w-32 bg-gray-200 rounded" />
-                  <div className="h-4 w-48 bg-gray-200 rounded" />
+                  <div className="h-4 w-32 bg-gray-200 rounded-sm" />
+                  <div className="h-4 w-48 bg-gray-200 rounded-sm" />
                 </div>
               ))}
             </div>
             {/* Right Column */}
             <div className="space-y-2">
-              <div className="h-4 w-24 bg-gray-200 rounded" />
+              <div className="h-4 w-24 bg-gray-200 rounded-sm" />
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-4 w-full bg-gray-200 rounded" />
+                <div key={i} className="h-4 w-full bg-gray-200 rounded-sm" />
               ))}
             </div>
           </div>

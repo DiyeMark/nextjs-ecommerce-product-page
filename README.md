@@ -1,6 +1,6 @@
 # Next.js E-Commerce Product Page
 
-A modern e-commerce product page built with Next.js 14, TypeScript, and Tailwind CSS. This project showcases a dynamic product detail page with features like image galleries, size/color selection, cart management, and product recommendations.
+A modern e-commerce product page built with Next.js 16, TypeScript, and Tailwind CSS. This project showcases a dynamic product detail page with features like image galleries, size/color selection, cart management, and product recommendations.
 
 ## ⚡ Built With
 
@@ -9,7 +9,7 @@ A modern e-commerce product page built with Next.js 14, TypeScript, and Tailwind
 [![TailwindCSS][TailwindCSS]][TailwindCSS-url]
 [![React][React.js]][React-url]
 [![Zustand][Zustand]][Zustand-url]
-[![Jest][Jest]][Jest-url]
+[![Vitest][Vitest]][Vitest-url]
 
 ## 🎨 Design Inspiration
 
@@ -25,8 +25,8 @@ This project's UI design is inspired by [BeliBeli.com E-commerce Product Page](h
 [React-url]: https://reactjs.org/
 [Zustand]: https://img.shields.io/badge/Zustand-593D88?style=for-the-badge&logo=react&logoColor=white
 [Zustand-url]: https://github.com/pmndrs/zustand
-[Jest]: https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white
-[Jest-url]: https://jestjs.io/
+[Vitest]: https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white
+[Vitest-url]: https://vitest.dev/
 
 ## ✨ Features
 
@@ -52,11 +52,11 @@ This project's UI design is inspired by [BeliBeli.com E-commerce Product Page](h
 - Loading skeleton states
 
 ### 🔧 Technical Features
-- Server-side rendering with Next.js 14 App Router
+- Server-side rendering with Next.js 16 App Router
 - TypeScript for type safety
 - Responsive design with Tailwind CSS
 - State management with Zustand
-- Comprehensive test coverage with Jest and React Testing Library
+- Comprehensive test coverage with Vitest and React Testing Library
 - Mock API integration with loading states
 
 ### 🧪 Testing
@@ -70,7 +70,7 @@ This project's UI design is inspired by [BeliBeli.com E-commerce Product Page](h
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (>= 18.17.0)
+- Node.js 22 (>= 22.13)
 - npm or yarn
 
 ### Installation

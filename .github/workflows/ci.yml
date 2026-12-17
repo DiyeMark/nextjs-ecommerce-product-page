@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # Plain `npm ci`, so dependency conflicts fail here instead of being hidden.
+      - run: npm ci
+      - run: npm run lint
+      - name: Type check
+        run: npx next typegen && npm run typecheck
+      - run: npm test
+      - run: npm run build

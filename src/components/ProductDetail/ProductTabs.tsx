@@ -20,7 +20,7 @@ export default function ProductTabs({ product }: ProductTabsProps) {
     <div className="max-w-7xl mx-auto px-4 py-8 bg-white">
       {/* Tabs */}
       <div className="border-b border-gray-200 pb-4">
-        <nav className="flex gap-2 mb-[-1px]">
+        <nav className="flex gap-2 -mb-px">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -107,9 +107,9 @@ export default function ProductTabs({ product }: ProductTabsProps) {
                   .map(([stars, count]) => (
                     <div key={stars} className="flex items-center">
                       <div className="w-12 text-sm text-gray-600">{stars} star</div>
-                      <div className="flex-1 h-2 mx-2 bg-gray-200 rounded">
+                      <div className="flex-1 h-2 mx-2 bg-gray-200 rounded-sm">
                         <div
-                          className="h-2 bg-yellow-400 rounded"
+                          className="h-2 bg-yellow-400 rounded-sm"
                           style={{
                             width: `${(count / product.rating.count) * 100}%`
                           }}
